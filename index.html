@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<title>APS EV Solution – EV Battery, BMS &amp; Service</title>
+<style>
+:root{--bg:#f6f8f7;--card:#fff;--ink:#0d1f1a;--mut:#5b6b66;--g:#0f7a5a;--g2:#0a5640;--a:#f5a524;--line:#e2e8e5;--hero:#0b2a22;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1311;--card:#121f1b;--ink:#eaf3ef;--mut:#9fb2ab;--line:#22332e;--hero:#071a15;--g:#22b183}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;margin:0 0 .4em;line-height:1.2}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hero);color:#fff;border-bottom:2px solid var(--a)}
+.nav{max-width:1150px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;margin-right:auto}
+.brand b{font-family:Georgia,serif;font-size:1.05rem;letter-spacing:.5px;display:block;line-height:1.1}
+.brand small{font-size:.65rem;color:var(--a);letter-spacing:2px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#cfe3dc;text-decoration:none;padding:8px 13px;border-radius:20px;font-size:.9rem}
+nav a.on,nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.cartb{position:relative;background:var(--a);color:#1a1200;border-radius:20px;padding:8px 14px;font-weight:600;text-decoration:none;font-size:.9rem}
+.cartb i{font-style:normal;background:#1a1200;color:var(--a);border-radius:10px;padding:0 7px;margin-left:5px;font-size:.78rem}
+main{max-width:1150px;margin:auto;padding:22px 18px 60px}
+.page{display:none}.page.show{display:block}
+.slider{position:relative;overflow:hidden;border-radius:18px;background:var(--hero)}
+.track{display:flex;transition:transform .6s ease}
+.slide{min-width:100%;position:relative}
+.slide svg{display:block;width:100%;height:auto}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:26px 24px 20px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.cap h2{font-size:clamp(1.2rem,3.6vw,2rem);margin:0}.cap p{margin:.2em 0 0;color:#d8e8e2;font-size:.95rem}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#0d1f1a;font-size:1.2rem;cursor:pointer}
+.arr.l{left:10px}.arr.r{right:10px}
+.dots{position:absolute;top:10px;right:14px;display:flex;gap:6px}
+.dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}.dots span.on{background:var(--a)}
+.sec{margin:40px 0 18px}.sec h2{font-size:1.7rem}.sec p{color:var(--mut);margin:0}
+.sec h2:after{content:"";display:block;width:54px;height:3px;background:var(--a);margin-top:8px;border-radius:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.05rem;margin:0}.card p{margin:0;color:var(--mut);font-size:.88rem;flex:1}
+.tag{font-size:.7rem;letter-spacing:1.5px;color:var(--g);font-weight:700;text-transform:uppercase}
+.price{font-size:1.25rem;font-weight:700;font-family:Georgia,serif}.price s{font-size:.85rem;color:var(--mut);font-weight:400;margin-left:6px}
+.btn{border:0;cursor:pointer;background:var(--g);color:#fff;padding:11px 18px;border-radius:10px;font-weight:600;font-size:.92rem;text-decoration:none;display:inline-block;text-align:center;font-family:inherit}
+.btn:hover{background:var(--g2)}.btn.alt{background:var(--a);color:#1a1200}.btn.wa{background:#25d366;color:#05260f}
+.btn.ghost{background:transparent;border:1.5px solid var(--g);color:var(--g)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.feat b{display:block;margin-bottom:4px}.feat span{color:var(--mut);font-size:.88rem}
+.ico{width:42px;height:42px;border-radius:12px;background:var(--hero);color:var(--a);display:grid;place-items:center;font-size:1.2rem;margin-bottom:10px}
+.cta{margin-top:40px;background:var(--hero);color:#fff;border-radius:18px;padding:30px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cta p{margin:0;color:#b9d2c9}
+.row{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.row svg{width:70px;height:56px;border-radius:8px;flex:none}.row .i{flex:1}.row .i b{display:block;font-size:.95rem}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:1rem}
+.co{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
+@media(max-width:800px){.co{grid-template-columns:1fr}nav{order:3;width:100%;justify-content:center}.nav{flex-wrap:wrap}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+label{display:block;font-size:.82rem;color:var(--mut);margin:12px 0 4px}
+input,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.tot{display:flex;justify-content:space-between;padding:6px 0}.tot.b{font-weight:700;font-size:1.15rem;border-top:1px dashed var(--line);margin-top:6px;padding-top:12px}
+.note{font-size:.8rem;color:var(--mut);margin-top:10px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+footer{background:var(--hero);color:#a9c4ba;text-align:center;padding:26px 18px;font-size:.88rem;border-top:2px solid var(--a)}
+footer b{color:#fff}
+.wafab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25d366;color:#05260f;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:30}
+.empty{text-align:center;padding:50px 10px;color:var(--mut)}
+/* ===== MODERN THEME ===== */
+:root{--bg:#f3f6fa;--card:#fff;--ink:#0b1220;--mut:#64708a;--g:#10b981;--g2:#059669;--a:#a3e635;--line:#e5eaf2;--hero:#0b1220;--r:22px;--sh:0 10px 30px -12px rgba(11,18,32,.18)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070b14;--card:#0f1626;--ink:#eef2fb;--mut:#93a0ba;--line:#1b2640;--hero:#070b14;--g:#34d399}}
+body{font-family:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;background:var(--bg);letter-spacing:-.005em}
+h1,h2,h3{font-family:inherit;font-weight:800;letter-spacing:-.025em}
+header{background:rgba(11,18,32,.78);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.08)}
+.brand b{font-family:inherit;font-weight:800;letter-spacing:.3px}
+.brand small{color:var(--a);font-weight:600}
+nav{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:30px;padding:4px}
+nav a{font-weight:600;font-size:.86rem;padding:8px 16px;transition:.2s}
+nav a.on{background:#fff;color:#0b1220}
+nav a:hover:not(.on){background:rgba(255,255,255,.1)}
+.cartb{background:linear-gradient(135deg,#a3e635,#34d399);color:#06210f;font-weight:700;box-shadow:0 6px 18px -6px rgba(163,230,53,.6)}
+.cartb i{background:#06210f;color:#a3e635}
+main{padding-top:26px}
+.slider{border-radius:28px;box-shadow:0 30px 60px -28px rgba(11,18,32,.6);border:1px solid rgba(255,255,255,.06)}
+.slide svg{min-height:260px;object-fit:cover}
+.cap{padding:60px 32px 28px;background:linear-gradient(transparent,rgba(5,10,20,.88))}
+.cap h2{font-size:clamp(1.5rem,4.8vw,2.9rem);font-weight:800;max-width:640px}
+.cap p{font-size:1rem;color:#c8d4ea}
+.arr{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.arr:hover{background:#fff;color:#0b1220}
+.dots span{width:18px;height:4px;border-radius:3px}.dots span.on{width:30px;background:var(--a)}
+.sec{margin:56px 0 22px}.sec h2{font-size:clamp(1.5rem,3.5vw,2.1rem)}
+.sec h2:after{width:40px;height:4px;background:linear-gradient(90deg,#a3e635,#10b981);border-radius:4px}
+.grid{gap:22px}
+.card{border-radius:var(--r);border:1px solid var(--line);box-shadow:var(--sh)}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 44px -18px rgba(16,185,129,.35);border-color:rgba(16,185,129,.4)}
+.card .body{padding:20px;gap:8px}
+.card h3{font-size:1.08rem}
+.tag{display:inline-block;align-self:flex-start;background:rgba(16,185,129,.12);color:var(--g2);padding:4px 11px;border-radius:20px;font-size:.66rem}
+@media(prefers-color-scheme:dark){.tag{color:var(--g)}}
+.price{font-size:1.4rem;font-family:inherit;font-weight:800}
+.btn{border-radius:14px;padding:12px 20px;font-weight:700;background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 8px 18px -8px rgba(16,185,129,.7);transition:.2s}
+.btn:hover{transform:translateY(-2px);background:linear-gradient(135deg,#34d399,#10b981)}
+.btn.alt{background:linear-gradient(135deg,#a3e635,#34d399);color:#06210f}
+.btn.wa{background:#25d366;color:#05260f}
+.btn.ghost{background:transparent;color:var(--g2);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--g);background:rgba(16,185,129,.08)}
+.feat{gap:18px}.feat div{border-radius:var(--r);padding:24px;box-shadow:var(--sh);transition:.25s}
+.feat div:hover{transform:translateY(-4px)}
+.ico{width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,#0b1220,#13213d);color:var(--a);font-size:1.4rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.cta{border-radius:28px;padding:38px;background:radial-gradient(600px 220px at 90% 0,rgba(52,211,153,.35),transparent),linear-gradient(135deg,#0b1220,#10223f)}
+.cta h3{font-size:1.4rem}
+.row,.box{border-radius:var(--r);box-shadow:var(--sh)}
+.box{padding:26px}
+input,textarea{border-radius:14px;padding:13px 14px;transition:.2s}
+input:focus,textarea:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 4px rgba(16,185,129,.18)}
+.qty button{border-radius:50%}
+footer{background:#070b14;border-top:1px solid rgba(255,255,255,.08);padding:36px 18px}
+.wafab{box-shadow:0 12px 28px -8px rgba(37,211,102,.7)}
+.pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:34px 0 6px}
+.pager button{min-width:42px;height:42px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:.2s}
+.pager button:hover:not(:disabled){border-color:var(--g);color:var(--g2)}
+.pager button.on{background:linear-gradient(135deg,#10b981,#059669);color:#fff;border-color:transparent;box-shadow:0 8px 18px -8px rgba(16,185,129,.7)}
+.pager button:disabled{opacity:.4;cursor:not-allowed}
+.pinfo{width:100%;text-align:center;color:var(--mut);font-size:.82rem;margin-top:6px}
+.fbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px;margin-bottom:22px;box-shadow:var(--sh)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 16px;border-radius:30px;font:inherit;font-weight:600;font-size:.86rem;cursor:pointer;transition:.2s}
+.chips button.on{background:linear-gradient(135deg,#10b981,#059669);color:#fff;border-color:transparent}
+.fbar input{flex:1;min-width:160px;width:auto;padding:10px 14px;border-radius:30px}
+.fbar select{padding:10px 14px;border-radius:30px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+#fcount{color:var(--mut);font-size:.82rem;margin-left:auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.tile{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh);transition:.25s}
+.tile:hover{transform:translateY(-5px);border-color:var(--g)}
+.tile span{font-size:2rem}.tile em{font-style:normal;color:var(--mut);font-size:.88rem}.tile i{font-style:normal;color:var(--g2);font-weight:700;font-size:.88rem;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;margin-top:40px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stats div{background:var(--card);padding:22px;text-align:center}.stats b{display:block;font-size:1.8rem;font-weight:800;color:var(--g2)}.stats span{color:var(--mut);font-size:.85rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh)}
+.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#a3e635,#34d399);color:#06210f;margin-bottom:12px}
+.steps p{margin:0;color:var(--mut);font-size:.9rem}
+.mapc{margin-top:22px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh)}
+.mapc svg{display:block;width:100%;height:220px}
+.mapi{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:20px 22px}
+.mapi span{color:var(--mut);font-size:.9rem}.mapb{display:flex;gap:10px;flex-wrap:wrap}
+</style></head><body>
+<header><div class="nav">
+<a class="brand" href="#home"><svg width="44" height="44" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#0b2a22" stroke="#f5a524" stroke-width="2.5"/><rect x="12" y="17" width="21" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2"/><rect x="33" y="21" width="3.5" height="6" rx="1" fill="#fff"/><path d="M24 19l-5 7h4l-1 5 6-8h-4z" fill="#f5a524"/></svg><span><b>APS EV SOLUTION</b><small>BATTERY · BMS · SERVICE</small></span></a>
+<nav><a href="#home">Home</a><a href="#shop">Shop</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+<a class="cartb" href="#cart">🛒 Cart<i id="cc">0</i></a></div></header>
+
+<main>
+<section class="page" id="p-home">
+<div class="slider" id="s-hero"></div>
+<div class="sec"><h2>Why APS EV Solution?</h2><p>Trusted EV battery experts in Kosavapatty</p></div>
+<div class="feat">
+<div><div class="ico">⚡</div><b>Quality Lithium Packs</b><span>Grade-A cells, tested and built for Indian conditions.</span></div>
+<div><div class="ico">🛡</div><b>Smart BMS Protection</b><span>Over-charge, over-discharge, short-circuit &amp; temperature safety.</span></div>
+<div><div class="ico">🔧</div><b>Expert Repair</b><span>Cell replacement, rebalancing and full diagnostics.</span></div>
+<div><div class="ico">✅</div><b>Warranty &amp; Support</b><span>Honest advice and direct support on WhatsApp.</span></div></div>
+<div class="sec"><h2>Explore APS EV Solution</h2><p>Everything for your EV and solar needs</p></div>
+<div class="tiles">
+<a class="tile" href="#shop"><span>🔋</span><b>Lithium Batteries</b><em>Shop 48V, 60V and 72V packs</em><i>Shop now →</i></a>
+<a class="tile" href="#shop"><span>🧠</span><b>Smart BMS &amp; Chargers</b><em>Protection and fast charging</em><i>Shop now →</i></a>
+<a class="tile" href="#services"><span>🔧</span><b>EV Battery Service</b><em>Repair, rebalancing, health check</em><i>View services →</i></a>
+<a class="tile" href="#services"><span>☀️</span><b>Solar Grid Works</b><em>On-grid, off-grid and backup</em><i>View services →</i></a></div>
+<div class="stats"><div><b>12+</b><span>Products</span></div><div><b>6</b><span>Services</span></div><div><b>24/7</b><span>WhatsApp enquiries</span></div><div><b>Local</b><span>Kosavapatty workshop</span></div></div>
+<div class="sec"><h2>Our Completed Works</h2><p>Recent battery, BMS and solar jobs finished by APS EV Solution</p></div>
+<div class="slider" id="s-works"></div>
+<div class="cta"><div><h3 style="margin:0">Battery problem? Get it checked today.</h3><p>Free initial diagnosis for walk-in customers.</p></div><a class="btn alt" href="#services">View Services</a></div>
+</section>
+
+<section class="page" id="p-shop">
+<div class="sec" style="margin-top:6px"><h2>Sales – Batteries, BMS &amp; Accessories</h2><p>Add to cart and send your order on WhatsApp.</p></div>
+<div class="fbar" id="fbar"><div class="chips"><button class="on" data-c="All">All</button><button data-c="Battery">Batteries</button><button data-c="BMS">BMS</button><button data-c="Charger">Chargers</button></div><input id="fq" placeholder="Search products..." aria-label="Search"><select id="fs" aria-label="Sort"><option value="">Sort: Featured</option><option value="lo">Price: Low to High</option><option value="hi">Price: High to Low</option></select><span id="fcount"></span></div>
+<div class="grid" id="g-all"></div>
+<div class="pager" id="pager"></div>
+</section>
+
+<section class="page" id="p-services">
+<div class="slider" id="s-serv"></div>
+<div class="sec"><h2>Our Services</h2><p>Book a service directly on WhatsApp</p></div>
+<div class="grid" id="g-serv"></div>
+<div class="sec"><h2>How Our Service Works</h2><p>Simple process from enquiry to delivery</p></div>
+<div class="steps"><div><b>1</b><h3>Enquire</h3><p>Message us your vehicle model or site details on WhatsApp.</p></div><div><b>2</b><h3>Inspect</h3><p>We test the battery, BMS or site and share a clear quote.</p></div><div><b>3</b><h3>Repair / Install</h3><p>Work is done at our workshop or at your location.</p></div><div><b>4</b><h3>Test &amp; Handover</h3><p>Final testing, warranty details and support after service.</p></div></div>
+<div class="cta"><div><h3 style="margin:0">Need a quote or home pickup?</h3><p>Message us your vehicle model and issue.</p></div><a class="btn wa" id="wa-serv" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+</section>
+
+<section class="page" id="p-cart">
+<div class="sec" style="margin-top:6px"><h2>Your Cart</h2></div>
+<div id="cartbox"></div>
+</section>
+
+<section class="page" id="p-checkout">
+<div class="sec" style="margin-top:6px"><h2>Checkout</h2></div>
+<div class="co">
+<div class="box"><h3>Delivery details</h3>
+<label>Full name</label><input id="f-name" placeholder="Your name" autocomplete="name">
+<label>Mobile number</label><input id="f-ph" inputmode="tel" placeholder="10-digit number" autocomplete="tel">
+<label>Delivery address</label><textarea id="f-ad" rows="3" placeholder="Address with pincode"></textarea>
+<label>Notes (vehicle model, etc.) – optional</label><input id="f-nt"></div>
+<div class="box"><h3>Order summary</h3><div id="sum"></div>
+<div style="display:grid;gap:10px;margin-top:14px">
+<button class="btn wa" id="send">Send order on WhatsApp</button></div>
+<p class="note">Tap <b>Send order on WhatsApp</b> to place your order. We will confirm the details and share the payment options with you on WhatsApp.</p></div></div>
+</section>
+
+<section class="page" id="p-contact">
+<div class="sec" style="margin-top:6px"><h2>Contact Us</h2><p>We’re happy to help</p></div>
+<div class="contact">
+<div class="box"><div class="ico">👤</div><b>Arul Prakash</b><br><span style="color:var(--mut)">Proprietor, APS EV SOLUTION</span></div>
+<div class="box"><div class="ico">📞</div><b>8825579466</b><br><a href="tel:+918825579466" style="color:var(--g)">Call now</a></div>
+<div class="box"><div class="ico">📍</div><b>Kosavapatty</b><br><span style="color:var(--mut)">Visit our workshop</span></div>
+<div class="box"><div class="ico">💬</div><b>WhatsApp</b><br><a id="wa-c" target="_blank" rel="noopener" style="color:var(--g)">Message us</a></div></div>
+<div class="mapc"><svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="260" fill="#dfeee8"/><path d="M0 190C150 150 250 220 400 160S650 90 800 130" fill="none" stroke="#fff" stroke-width="26"/><path d="M120 0C160 90 260 140 330 260" fill="none" stroke="#fff" stroke-width="16"/><path d="M560 0C540 80 600 150 640 260" fill="none" stroke="#fff" stroke-width="14"/><path d="M0 80H800" stroke="#f5e9c8" stroke-width="8"/><rect x="430" y="190" width="120" height="50" rx="10" fill="#c6e2d6"/><rect x="40" y="20" width="90" height="40" rx="10" fill="#c6e2d6"/><g transform="translate(390 70)"><path d="M0 90C-34 50-34 0 0 0S34 50 0 90z" transform="translate(0 -10)" fill="#ef4444"/><circle cx="0" cy="32" r="11" fill="#fff" transform="translate(0 -26)"/></g></svg>
+<div class="mapi"><div><b>APS EV SOLUTION</b><br><span>Kosavapatty, Tamil Nadu, India</span></div>
+<div class="mapb"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=10.28251,78.06500">Open in Google Maps</a><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=10.28251,78.06500">Get Directions</a></div></div></div>
+</section>
+</main>
+
+<footer><b>APS EV SOLUTION</b><br>Kosavapatty · Arul Prakash · 8825579466<br>© 2026 All rights reserved</footer>
+<a class="wafab" id="wa-fab" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<script>
+// ===== EDIT THESE =====
+const WA="918825579466", UPI_ID="8825579466@paytm", UPI_NAME="APS EV SOLUTION";
+// ======================
+const $=s=>document.querySelector(s), fmt=n=>"₹"+n.toLocaleString("en-IN");
+const PRODUCTS=[
+{id:1,t:"Lithium Battery 48V 30Ah",c:"Battery",p:21500,o:24000,d:"Li-ion pack for e-scooters with smart BMS. 800+ cycles, 1 year warranty.",k:"pack",col:"#0f7a5a"},
+{id:2,t:"LFP Battery 60V 40Ah",c:"Battery",p:32500,o:36000,d:"Safe LiFePO4 chemistry, long life, ideal for e-bikes and e-rickshaw loaders.",k:"pack",col:"#2a6fb0"},
+{id:3,t:"Lithium Battery 72V 50Ah",c:"Battery",p:46000,o:51000,d:"High-power pack for performance scooters and 3-wheelers with heavy duty BMS.",k:"pack",col:"#b4541a"},
+{id:4,t:"Smart BMS 16S 60A (Bluetooth)",c:"BMS",p:4200,o:5000,d:"App-monitored BMS with balancing, temperature sensors and short-circuit protection.",k:"bms",col:"#0f7a5a"},
+{id:5,t:"Smart BMS 20S 100A",c:"BMS",p:6800,o:7600,d:"High-current BMS for 72V systems. Active balancing and over-current cut-off.",k:"bms",col:"#7a3fb0"},
+{id:6,t:"Fast Charger 48V 10A",c:"Charger",p:3600,o:4200,d:"Auto cut-off intelligent charger with LED indicator and cooling fan.",k:"chg",col:"#c9302c"},
+{id:7,t:"Lithium Battery 48V 20Ah",c:"Battery",p:15500,o:17500,d:"Compact Li-ion pack for light e-scooters and cycles with built-in BMS.",k:"pack",col:"#0e7490"},
+{id:8,t:"LFP Battery 72V 30Ah",c:"Battery",p:38500,o:42000,d:"Long-life LiFePO4 pack, stable under heavy load and hot weather.",k:"pack",col:"#7a3fb0"},
+{id:9,t:"Smart BMS 13S 40A",c:"BMS",p:2900,o:3400,d:"Reliable BMS for 48V packs with balancing and thermal protection.",k:"bms",col:"#b4541a"},
+{id:10,t:"Heavy Duty BMS 24S 150A",c:"BMS",p:9800,o:11000,d:"For high-power controllers. Bluetooth app, active balancing, strong MOSFETs.",k:"bms",col:"#0e7490"},
+{id:11,t:"Fast Charger 60V 8A",c:"Charger",p:3900,o:4500,d:"Smart charger with auto cut-off, LED display and overheat protection.",k:"chg",col:"#2a6fb0"},
+{id:12,t:"Fast Charger 72V 10A",c:"Charger",p:4600,o:5200,d:"High-output charger for 72V packs. Quiet fan and short-circuit safety.",k:"chg",col:"#7a3fb0"}];
+const SERVICES=[
+{t:"Battery Repair & Cell Replacement",d:"Weak cells replaced, pack rebuilt and capacity tested.",k:"fix",col:"#0f7a5a"},
+{t:"BMS Repair & Replacement",d:"Diagnosis and repair of faulty BMS, wiring and sensors.",k:"bms",col:"#2a6fb0"},
+{t:"Battery Health Check",d:"Voltage, internal resistance and capacity test with report.",k:"test",col:"#b4541a"},
+{t:"Charger & Controller Service",d:"Charger repair, controller check and full EV tune-up.",k:"chg",col:"#7a3fb0"},
+{t:"Solar Panel Installation (On-Grid / Off-Grid)",d:"Rooftop solar system design, installation and grid connection.",k:"solar",col:"#c2750a"},
+{t:"Solar Battery & Inverter Backup",d:"Lithium battery backup, hybrid inverter setup and maintenance.",k:"solar",col:"#0e7490"}];
+
+function scene(k,col,w=640,h=400){
+const bg=`<defs><linearGradient id="g${k}${col.slice(1)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a22"/><stop offset="1" stop-color="${col}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g${k}${col.slice(1)})"/><circle cx="${w*.85}" cy="${h*.18}" r="${h*.25}" fill="#fff" opacity=".06"/><circle cx="${w*.1}" cy="${h*.95}" r="${h*.3}" fill="#fff" opacity=".05"/>`;
+let f="";
+if(k=="pack"){f=`<rect x="170" y="130" width="300" height="150" rx="16" fill="#12201c" stroke="#fff" stroke-width="3"/>`;for(let i=0;i<6;i++)f+=`<rect x="${186+i*47}" y="146" width="36" height="118" rx="8" fill="${col}" stroke="#fff" stroke-opacity=".6"/>`;f+=`<rect x="470" y="185" width="16" height="40" rx="4" fill="#f5a524"/><path d="M330 175l-24 40h20l-6 38 32-48h-20z" fill="#f5a524"/>`}
+else if(k=="bms"){f=`<rect x="150" y="110" width="340" height="180" rx="12" fill="#0e3b2c" stroke="#fff" stroke-width="3"/>`;for(let i=0;i<4;i++)for(let j=0;j<2;j++)f+=`<rect x="${180+i*70}" y="${135+j*70}" width="48" height="40" rx="4" fill="#1b1b1b" stroke="#f5a524"/>`;f+=`<path d="M170 270h300" stroke="#f5a524" stroke-width="3" stroke-dasharray="8 6"/><circle cx="470" cy="130" r="6" fill="#f5a524"/>`}
+else if(k=="chg"){f=`<rect x="200" y="130" width="240" height="150" rx="16" fill="#1b2a26" stroke="#fff" stroke-width="3"/><rect x="225" y="155" width="90" height="14" rx="7" fill="#f5a524"/><circle cx="380" cy="190" r="26" fill="none" stroke="#fff" stroke-width="4"/><path d="M380 172l-10 22h8l-3 14 14-24h-8z" fill="#f5a524"/><path d="M440 205h60q30 0 30 30v40" fill="none" stroke="#fff" stroke-width="6"/><rect x="518" y="272" width="26" height="34" rx="5" fill="#f5a524"/>`}
+else if(k=="fix"){f=`<rect x="150" y="190" width="260" height="110" rx="14" fill="#12201c" stroke="#fff" stroke-width="3"/>`;for(let i=0;i<5;i++)f+=`<rect x="${164+i*48}" y="205" width="36" height="80" rx="7" fill="${i==2?'#c9302c':col}" stroke="#fff" stroke-opacity=".6"/>`;f+=`<g transform="translate(400 80) rotate(35)"><rect x="0" y="0" width="22" height="190" rx="8" fill="#e8eeeb"/><circle cx="11" cy="0" r="34" fill="#f5a524"/><rect x="2" y="-40" width="18" height="34" fill="${col}"/></g>`}
+else if(k=="test"){f=`<rect x="190" y="90" width="260" height="210" rx="18" fill="#12201c" stroke="#fff" stroke-width="3"/><path d="M215 230l35-45 35 25 40-70 40 50 45-30" fill="none" stroke="#f5a524" stroke-width="5"/><rect x="215" y="115" width="110" height="16" rx="8" fill="#fff" opacity=".7"/><rect x="215" y="270" width="150" height="10" rx="5" fill="${col}"/><circle cx="460" cy="290" r="28" fill="#25d366"/><path d="M448 290l9 9 15-18" fill="none" stroke="#fff" stroke-width="5"/>`}
+else if(k=="solar"){f=`<circle cx="500" cy="90" r="34" fill="#f5a524"/>`;for(let i=0;i<8;i++){const a=i*Math.PI/4;f+=`<path d="M${500+Math.cos(a)*46} ${90+Math.sin(a)*46}L${500+Math.cos(a)*62} ${90+Math.sin(a)*62}" stroke="#f5a524" stroke-width="5" stroke-linecap="round"/>`}f+=`<polygon points="130,300 430,300 390,170 170,170" fill="#16345c" stroke="#fff" stroke-width="3"/>`;for(let i=1;i<4;i++)f+=`<path d="M${170+i*55} 170L${130+i*75} 300" stroke="#9fc3ff" stroke-width="2"/>`;f+=`<path d="M160 213H410M145 256H420" stroke="#9fc3ff" stroke-width="2"/><path d="M280 300v36M230 336h100" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M540 330V190M510 215h60M518 245h44" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M570 215q40 20 40 60" fill="none" stroke="#f5a524" stroke-width="3"/>`}
+return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img">${bg}${f}</svg>`}
+
+function mk(el,slides,auto){
+el.innerHTML=`<div class="track">${slides.map(s=>`<div class="slide">${s.svg}${s.t?`<div class="cap"><h2>${s.t}</h2><p>${s.d||""}</p></div>`:""}</div>`).join("")}</div><button class="arr l">‹</button><button class="arr r">›</button><div class="dots">${slides.map(()=>"<span></span>").join("")}</div>`;
+let i=0,n=slides.length;const tr=el.querySelector(".track"),ds=el.querySelectorAll(".dots span");
+const go=x=>{i=(x+n)%n;tr.style.transform=`translateX(-${i*100}%)`;ds.forEach((d,j)=>d.classList.toggle("on",j==i))};
+el.querySelector(".l").onclick=()=>go(i-1);el.querySelector(".r").onclick=()=>go(i+1);ds.forEach((d,j)=>d.onclick=()=>go(j));go(0);
+if(auto)setInterval(()=>{if(el.offsetParent)go(i+1)},4500)}
+
+function card(p){const el=document.createElement("div");el.className="card";
+el.innerHTML=`<div class="sl"></div><div class="body"><span class="tag">${p.c}</span><h3>${p.t}</h3><p>${p.d}</p><div class="price">${fmt(p.p)}<s>${fmt(p.o)}</s></div><button class="btn">Add to cart</button></div>`;
+mk(el.querySelector(".sl"),[{svg:scene(p.k,p.col)},{svg:scene(p.k=="pack"?"bms":p.k=="bms"?"test":"pack",p.col)}]);
+el.querySelector(".sl").style.borderRadius="0";
+el.querySelector(".btn").onclick=e=>{add(p.id);e.target.textContent="Added ✓";setTimeout(()=>e.target.textContent="Add to cart",1200)};return el}
+
+const PER=4;let pg=1,cat="All",q="",sort="";
+function flt(){let L=PRODUCTS.filter(p=>(cat=="All"||p.c==cat)&&(p.t+" "+p.d).toLowerCase().includes(q));if(sort=="lo")L=L.slice().sort((a,b)=>a.p-b.p);if(sort=="hi")L=L.slice().sort((a,b)=>b.p-a.p);return L}
+function shopRender(top){const F=flt(),pages=Math.max(1,Math.ceil(F.length/PER)),g=$("#g-all");if(pg>pages)pg=pages;g.innerHTML=F.length?"":`<div class="empty" style="grid-column:1/-1"><h3>No products found</h3><p>Try another category or search word.</p></div>`;
+$("#fcount").textContent=F.length+" product"+(F.length==1?"":"s");
+F.slice((pg-1)*PER,pg*PER).forEach(p=>g.appendChild(card(p)));
+let h=`<button data-n="${pg-1}" ${pg==1?"disabled":""}>‹ Prev</button>`;
+for(let i=1;i<=pages;i++)h+=`<button data-n="${i}" class="${i==pg?"on":""}">${i}</button>`;
+h+=`<button data-n="${pg+1}" ${pg==pages?"disabled":""}>Next ›</button>`;
+const pr=$("#pager");pr.innerHTML=h+`<span class="pinfo">Page ${pg} of ${pages}</span>`;
+pr.querySelectorAll("button").forEach(b=>b.onclick=()=>{pg=+b.dataset.n;shopRender(true)});
+if(top)$("#p-shop").scrollIntoView({behavior:"smooth"})}
+document.querySelectorAll("#fbar [data-c]").forEach(b=>b.onclick=()=>{cat=b.dataset.c;pg=1;document.querySelectorAll("#fbar [data-c]").forEach(x=>x.classList.toggle("on",x==b));shopRender()});
+$("#fq").oninput=e=>{q=e.target.value.trim().toLowerCase();pg=1;shopRender()};
+$("#fs").onchange=e=>{sort=e.target.value;pg=1;shopRender()};
+shopRender();
+mk($("#s-hero"),[
+{svg:scene("pack","#0f7a5a",1200,520),t:"Powering Your EV with Confidence",d:"Premium lithium battery packs · 1 year warranty"},
+{svg:scene("bms","#2a6fb0",1200,520),t:"Smart BMS for Safer Batteries",d:"Bluetooth monitoring · balancing · full protection"},
+{svg:scene("fix","#b4541a",1200,520),t:"Expert EV Battery Service",d:"Repair, rebalancing and health checks at Kosavapatty"},
+{svg:scene("solar","#c2750a",1200,520),t:"Solar Grid Installation",d:"On-grid, off-grid and battery backup systems"}],true);
+mk($("#s-serv"),SERVICES.map(s=>({svg:scene(s.k,s.col,1200,480),t:s.t,d:s.d})),true);
+// ADD YOUR WORK PHOTOS: put the image link/data in img:"..." for each work
+const WORKS=[
+{img:"",k:"fix",col:"#0f7a5a",t:"Battery Pack Rebuild",d:"Cells replaced and capacity tested"},
+{img:"",k:"bms",col:"#2a6fb0",t:"BMS Replacement",d:"New smart BMS fitted with balancing"},
+{img:"",k:"solar",col:"#c2750a",t:"Solar Installation",d:"Rooftop on-grid system commissioned"},
+{img:"",k:"test",col:"#b4541a",t:"Battery Health Testing",d:"Full test report shared with customer"}];
+mk($("#s-works"),WORKS.map(w=>({svg:w.img?`<img src="${w.img}" alt="${w.t}" style="display:block;width:100%;aspect-ratio:1200/480;object-fit:cover">`:scene(w.k,w.col,1200,480),t:w.t,d:w.d})),true);
+["#g-serv"].forEach(T=>SERVICES.forEach(s=>{const d=document.createElement("div");d.className="card";
+d.innerHTML=`<div>${scene(s.k,s.col)}</div><div class="body"><span class="tag">Service</span><h3>${s.t}</h3><p>${s.d}</p><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent("Hello APS EV SOLUTION, I need: "+s.t)}">Book on WhatsApp</a></div>`;$(T).appendChild(d)}));
+["wa-serv","wa-c","wa-fab"].forEach(i=>$("#"+i).href=`https://wa.me/${WA}?text=${encodeURIComponent("Hello APS EV SOLUTION, I have an enquiry.")}`);
+
+// ===== cart =====
+let oid="APS"+Date.now().toString().slice(-6);
+let cart={};try{cart=JSON.parse(localStorage.getItem("aps_cart")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("aps_cart",JSON.stringify(cart))}catch(e){}render()};
+const add=id=>{cart[id]=(cart[id]||0)+1;save()};
+const lines=()=>Object.keys(cart).map(id=>({p:PRODUCTS.find(x=>x.id==id),q:cart[id]})).filter(l=>l.p&&l.q>0);
+const total=()=>lines().reduce((a,l)=>a+l.p.p*l.q,0);
+function render(){
+const L=lines();$("#cc").textContent=L.reduce((a,l)=>a+l.q,0);
+const b=$("#cartbox");
+if(!L.length)b.innerHTML=`<div class="empty"><h3>Your cart is empty</h3><a class="btn" href="#shop">Browse products</a></div>`;
+else{b.innerHTML=L.map(l=>`<div class="row">${scene(l.p.k,l.p.col,140,112)}<div class="i"><b>${l.p.t}</b><span>${fmt(l.p.p)}</span></div><div class="qty"><button data-d="-1" data-i="${l.p.id}">−</button><b>${l.q}</b><button data-d="1" data-i="${l.p.id}">+</button></div></div>`).join("")+`<div class="tot b"><span>Total</span><span>${fmt(total())}</span></div><div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><a class="btn ghost" href="#shop">Continue shopping</a><a class="btn" href="#checkout">Proceed to checkout</a></div>`;
+b.querySelectorAll("[data-d]").forEach(x=>x.onclick=()=>{cart[x.dataset.i]=(cart[x.dataset.i]||0)+ +x.dataset.d;if(cart[x.dataset.i]<=0)delete cart[x.dataset.i];save()})}
+$("#sum").innerHTML=L.map(l=>`<div class="tot"><span>${l.p.t} × ${l.q}</span><span>${fmt(l.p.p*l.q)}</span></div>`).join("")+`<div class="tot b"><span>Total</span><span>${fmt(total())}</span></div>`;
+}
+$("#send").onclick=()=>{
+const L=lines();if(!L.length){alert("Your cart is empty.");location.hash="shop";return}
+const n=$("#f-name").value.trim(),ph=$("#f-ph").value.trim(),ad=$("#f-ad").value.trim();
+if(!n||!ph||!ad){alert("Please fill name, mobile and address.");return}
+const msg=`*New Order – APS EV SOLUTION*\n*Order ID: ${oid}*\n\n`+L.map((l,i)=>`${i+1}. ${l.p.t} × ${l.q} = ${fmt(l.p.p*l.q)}`).join("\n")+`\n\n*Total: ${fmt(total())}*\nPayment: To be confirmed on WhatsApp\n\n*Customer:* ${n}\n*Mobile:* ${ph}\n*Address:* ${ad}\nNotes: ${$("#f-nt").value||"-"}`;
+window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank")};
+
+// ===== router =====
+function route(){const h=(location.hash||"#home").slice(1);const pg=document.getElementById("p-"+h)?h:"home";
+document.querySelectorAll(".page").forEach(p=>p.classList.toggle("show",p.id=="p-"+pg));
+document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+pg));scrollTo(0,0)}
+addEventListener("hashchange",route);render();route();
+</script></body></html>
