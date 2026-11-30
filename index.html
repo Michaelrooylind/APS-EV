@@ -278,7 +278,7 @@ if(auto)setInterval(()=>{if(el.offsetParent)go(i+1)},4500)}
 
 function card(p){const el=document.createElement("div");el.className="card";
 el.innerHTML=`<div class="sl"></div><div class="body"><span class="tag">${p.c}</span><h3>${p.t}</h3><p>${p.d}</p><div class="price">${fmt(p.p)}<s>${fmt(p.o)}</s></div><button class="btn">Add to cart</button></div>`;
-mk(el.querySelector(".sl"),[{svg:scene(p.k,p.col)},{svg:scene(p.k=="pack"?"bms":p.k=="bms"?"test":"pack",p.col)}]);
+if(p.img){el.querySelector(".sl").innerHTML=`<img src="${p.img}" alt="${p.t}" loading="lazy" style="width:100%;height:100%;object-fit:contain">`}else{mk(el.querySelector(".sl"),[{svg:scene(p.k,p.col)},{svg:scene(p.k=="pack"?"bms":p.k=="bms"?"test":"pack",p.col)}])}
 el.querySelector(".sl").style.borderRadius="0";
 el.querySelector(".btn").onclick=e=>{add(p.id);e.target.textContent="Added ✓";setTimeout(()=>e.target.textContent="Add to cart",1200)};return el}
 
