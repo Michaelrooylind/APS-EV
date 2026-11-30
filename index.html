@@ -220,12 +220,13 @@ footer{background:#070b14;border-top:1px solid rgba(255,255,255,.08);padding:36p
 <footer><b>APS EV SOLUTION</b><br>Kosavapatty · Arul Prakash · 8825579466<br>© 2026 All rights reserved</footer>
 <a class="wafab" id="wa-fab" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
 <script>
 // ===== EDIT THESE =====
 const WA="918825579466", UPI_ID="8825579466@paytm", UPI_NAME="APS EV SOLUTION";
 // ======================
 const $=s=>document.querySelector(s), fmt=n=>"₹"+n.toLocaleString("en-IN");
-const PRODUCTS=[
+let PRODUCTS=[
 {id:1,t:"Lithium Battery 48V 30Ah",c:"Battery",p:21500,o:24000,d:"Li-ion pack for e-scooters with smart BMS. 800+ cycles, 1 year warranty.",k:"pack",col:"#0f7a5a"},
 {id:2,t:"LFP Battery 60V 40Ah",c:"Battery",p:32500,o:36000,d:"Safe LiFePO4 chemistry, long life, ideal for e-bikes and e-rickshaw loaders.",k:"pack",col:"#2a6fb0"},
 {id:3,t:"Lithium Battery 72V 50Ah",c:"Battery",p:46000,o:51000,d:"High-power pack for performance scooters and 3-wheelers with heavy duty BMS.",k:"pack",col:"#b4541a"},
@@ -238,6 +239,17 @@ const PRODUCTS=[
 {id:10,t:"Heavy Duty BMS 24S 150A",c:"BMS",p:9800,o:11000,d:"For high-power controllers. Bluetooth app, active balancing, strong MOSFETs.",k:"bms",col:"#0e7490"},
 {id:11,t:"Fast Charger 60V 8A",c:"Charger",p:3900,o:4500,d:"Smart charger with auto cut-off, LED display and overheat protection.",k:"chg",col:"#2a6fb0"},
 {id:12,t:"Fast Charger 72V 10A",c:"Charger",p:4600,o:5200,d:"High-output charger for 72V packs. Quiet fan and short-circuit safety.",k:"chg",col:"#7a3fb0"}];
+
+// Load shared product catalogue from Supabase when the project is configured.
+async function loadSharedProducts(){
+ try{if(!window.supabase||!window.APS_SUPABASE_URL||window.APS_SUPABASE_URL.includes('YOUR_'))return;
+ const client=window.supabase.createClient(window.APS_SUPABASE_URL,window.APS_SUPABASE_ANON_KEY);
+ const {data,error}=await client.from('products').select('*').eq('is_active',true).order('created_at',{ascending:true});
+ if(error)throw error;
+ if(data&&data.length){PRODUCTS=data.map(p=>({id:p.id,t:p.name,c:p.category,p:Number(p.price),o:Number(p.original_price||p.price),d:p.description||'',k:p.art_key||'pack',col:p.color||'#0f7a5a',img:p.image_url||''}));shopRender();render();}
+ }catch(err){console.warn('Could not load online products; using built-in catalogue.',err)}
+}
+
 const SERVICES=[
 {t:"Battery Repair & Cell Replacement",d:"Weak cells replaced, pack rebuilt and capacity tested.",k:"fix",col:"#0f7a5a"},
 {t:"BMS Repair & Replacement",d:"Diagnosis and repair of faulty BMS, wiring and sensors.",k:"bms",col:"#2a6fb0"},
@@ -266,7 +278,7 @@ if(auto)setInterval(()=>{if(el.offsetParent)go(i+1)},4500)}
 
 function card(p){const el=document.createElement("div");el.className="card";
 el.innerHTML=`<div class="sl"></div><div class="body"><span class="tag">${p.c}</span><h3>${p.t}</h3><p>${p.d}</p><div class="price">${fmt(p.p)}<s>${fmt(p.o)}</s></div><button class="btn">Add to cart</button></div>`;
-mk(el.querySelector(".sl"),[{svg:scene(p.k,p.col)},{svg:scene(p.k=="pack"?"bms":p.k=="bms"?"test":"pack",p.col)}]);
+if(p.img){el.querySelector(".sl").innerHTML=`<img src="${p.img}" alt="${p.t}" loading="lazy" style="width:100%;height:100%;object-fit:contain">`}else{mk(el.querySelector(".sl"),[{svg:scene(p.k,p.col)},{svg:scene(p.k=="pack"?"bms":p.k=="bms"?"test":"pack",p.col)}])}
 el.querySelector(".sl").style.borderRadius="0";
 el.querySelector(".btn").onclick=e=>{add(p.id);e.target.textContent="Added ✓";setTimeout(()=>e.target.textContent="Add to cart",1200)};return el}
 
@@ -328,5 +340,5 @@ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank")};
 function route(){const h=(location.hash||"#home").slice(1);const pg=document.getElementById("p-"+h)?h:"home";
 document.querySelectorAll(".page").forEach(p=>p.classList.toggle("show",p.id=="p-"+pg));
 document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+pg));scrollTo(0,0)}
-addEventListener("hashchange",route);render();route();
+addEventListener("hashchange",route);render();route();loadSharedProducts();
 </script></body></html>
