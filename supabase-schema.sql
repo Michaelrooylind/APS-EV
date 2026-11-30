@@ -39,6 +39,9 @@ create policy "Admins can delete products" on public.products for delete to auth
 drop policy if exists "Admins can read own admin row" on public.admin_users;
 create policy "Admins can read own admin row" on public.admin_users for select to authenticated using (user_id = auth.uid());
 
+-- Prevent duplicate product names when the seed script is run again.
+create unique index if not exists products_name_unique on public.products (lower(name));
+
 -- Seed the current 12 website products. Safe to run more than once.
 insert into public.products (name,category,price,original_price,description,art_key,color) values
 ('Lithium Battery 48V 30Ah','Battery',21500,24000,'Li-ion pack for e-scooters with smart BMS. 800+ cycles, 1 year warranty.','pack','#0f7a5a'),
